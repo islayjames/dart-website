@@ -80,7 +80,7 @@ export function buildGuideJsonLd(guide: Pick<Guide, 'title' | 'slug' | 'summary'
       dateModified: guide.updatedAt || guide.publishedAt, image: guide.heroImage?.url,
       author: guideAttribution(guide).schema,
       reviewedBy: guide.reviewer ? { '@type': 'Person', name: guide.reviewer.name } : undefined,
-      publisher: { '@type': 'Organization', name: 'HeyDart', logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/dart-logo-mark.png` } },
+      publisher: { '@type': 'Organization', name: 'HeyDart', logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/v5/dart-logo-512.png` } },
     },
     breadcrumbs: {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

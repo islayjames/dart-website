@@ -1,26 +1,17 @@
 import type { Metadata } from 'next';
 import PricingPageClient from './PricingPageClient';
+import { PARTY_LABEL, passById } from '@/lib/site-facts';
+
+const day = passById('day'), trip = passById('trip'), annual = passById('annual');
+const title = 'Dart pricing: free planning, then one price for the whole party';
+const description = `Planning and dining and experience alerts are free. Day Pass $${day.price}, Trip Pass $${trip.price}, and Annual Pass $${annual.price}, each for a ${PARTY_LABEL}. Passes go on sale at launch; during the beta, the Trip Pass is free with a code.`;
 
 export const metadata: Metadata = {
-  title: 'Pricing — HeyDart Disney World assistant',
-  description:
-    'Pre-trip dining alerts are free. Day Pass $15, Trip Pass $45, and Annual Pass $120 add Dart’s live Disney World trip support.',
-  alternates: {
-    canonical: 'https://heydart.com/pricing',
-  },
-  openGraph: {
-    title: 'Pricing — HeyDart Disney World assistant',
-    description:
-      'Start with free pre-trip dining alerts. Purchase a pass when you want Dart’s live support for your Disney World trip.',
-    url: 'https://heydart.com/pricing',
-    images: [{ url: '/images/dart-logo-mark.png', alt: 'HeyDart logo mark' }],
-  },
-  twitter: {
-    title: 'Pricing — HeyDart Disney World assistant',
-    description:
-      'Pre-trip dining alerts are free. Dart passes add live support for your park day, trip, or year.',
-    images: ['/images/dart-logo-mark.png'],
-  },
+  title,
+  description,
+  alternates: { canonical: 'https://heydart.com/pricing' },
+  openGraph: { title, description, url: 'https://heydart.com/pricing', images: [{ url: '/images/v5/dart-logo-512.png', alt: 'HeyDart logo mark' }] },
+  twitter: { title, description, images: ['/images/v5/dart-logo-512.png'] },
 };
 
 const breadcrumbSchema = {
@@ -32,6 +23,7 @@ const breadcrumbSchema = {
   ],
 };
 
+/** Interests the signup form can preselect from ?interest= (guide CTAs link here with #signup). */
 const SIGNUP_INTERESTS = new Set([
   'dining-alerts',
   'beta',
@@ -42,54 +34,7 @@ const SIGNUP_INTERESTS = new Set([
   'creator',
 ]);
 
-const offerSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AggregateOffer',
-  name: 'HeyDart — Real-time Disney World assistant',
-  url: 'https://heydart.com/pricing',
-  lowPrice: '15',
-  highPrice: '120',
-  priceCurrency: 'USD',
-  offerCount: 5,
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Day Pass — parties of 1–8',
-      description: 'One park day of real-time Lightning Lane timing, dining alerts, standby waits, and in-park guidance. Per party, not per person.',
-      price: '15',
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Day Pass — parties of 9–20',
-      description: 'One park day of real-time guidance for larger groups of 9–20.',
-      price: '25',
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Trip Pass — parties of 1–8',
-      description: 'Up to 7 park days within any 15-day window. Real-time Lightning Lane, dining, and wait time guidance for your whole trip.',
-      price: '45',
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Trip Pass — parties of 9–20',
-      description: 'Up to 7 park days within any 15-day window for larger groups of 9–20.',
-      price: '75',
-      priceCurrency: 'USD',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Annual Pass — parties of 1–8',
-      description: 'Unlimited park days of real-time Disney World guidance for a full year. Best value for frequent visitors.',
-      price: '120',
-      priceCurrency: 'USD',
-    },
-  ],
-};
-
+// Passes are not on sale yet, so the page publishes no Offer structured data.
 export default async function PricingPage({
   searchParams,
 }: {
@@ -97,16 +42,10 @@ export default async function PricingPage({
 }) {
   const { source = 'pricing-direct', interest = '' } = await searchParams;
   const initialInterest = SIGNUP_INTERESTS.has(interest) ? interest : '';
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(offerSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PricingPageClient source={source} initialInterest={initialInterest} />
     </>
   );

@@ -47,11 +47,13 @@ test('production illustration assets satisfy the intended pixel contracts', () =
   }
 });
 
-test('rendered routes use cache-busting recessed-side-pocket asset filenames', () => {
+test('rendered routes use WebP derivatives of the approved side-pocket kit, not the prototype art', () => {
   const source = [read('app/page.tsx'), read('app/how-it-works/page.tsx'), read('app/about/page.tsx')].join('\n');
-  for (const name of ['home-hero-side-pocket-recessed-landscape.png', 'dart-thinking-side-pocket.png', 'hiw-2-side-pocket.png', 'hiw-4-side-pocket.png', 'about-portrait-side-pocket.png']) {
-    assert.ok(source.includes(name), `missing folded-map asset reference: ${name}`);
+  for (const name of ['v5/home-hero.webp', 'v5/hiw-4.webp', 'v5/about-portrait.webp', 'v5/home-spot-2.webp']) {
+    assert.ok(source.includes(name), `missing approved asset reference: ${name}`);
   }
+  // The v5 prototype's own illustrations (castle hero, cream palette) are banned by the visual system.
+  assert.doesNotMatch(source, /dart-site-v5|assets\/home-hero\.png/);
 });
 
 test('visible illustration descriptions no longer claim castles or old generic itinerary art', () => {

@@ -1,26 +1,18 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
+import { PARTNER_EMAIL } from '@/lib/site-facts';
+
+const title = 'Partnerships: travel planners and creators';
+const description =
+  'Travel planners and creators: help the families you work with have a calmer Walt Disney World trip. Dart helps them plan for free, and with a pass, stays with them in the parks.';
 
 export const metadata: Metadata = {
-  title: 'Partnerships — HeyDart',
-  description:
-    'Travel agents and creators: help your clients and audience have a calmer Disney day. Founding Agent program now open.',
-  alternates: {
-    canonical: 'https://heydart.com/partnerships',
-  },
-  openGraph: {
-    title: 'Partnerships — HeyDart',
-    description:
-      'Travel agents and creators: help your clients and audience have a calmer Disney day. Founding Agent program now open.',
-    url: 'https://heydart.com/partnerships',
-    images: [{ url: '/images/dart-logo-mark.png', alt: 'HeyDart logo mark' }],
-  },
-  twitter: {
-    title: 'Partnerships — HeyDart',
-    description:
-      'Travel agents and creators: help your clients and audience have a calmer Disney day. Founding Agent program now open.',
-    images: ['/images/dart-logo-mark.png'],
-  },
+  title,
+  description,
+  alternates: { canonical: 'https://heydart.com/partnerships' },
+  openGraph: { title, description, url: 'https://heydart.com/partnerships', images: [{ url: '/images/v5/dart-logo-512.png', alt: 'HeyDart logo mark' }] },
+  twitter: { title, description, images: ['/images/v5/dart-logo-512.png'] },
 };
 
 const breadcrumbSchema = {
@@ -32,169 +24,98 @@ const breadcrumbSchema = {
   ],
 };
 
+const mail = (subject?: string) => `mailto:${PARTNER_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+
 export default function PartnershipsPage() {
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <PageHeader
         eyebrow="Partnerships"
-        title={
-          <>
-            Help your clients and audience have a{' '}
-            <span style={{ color: 'var(--brick)' }}>calmer Disney day.</span>
-          </>
-        }
-        lead="We're a small business and a friend of the Disney planning community. We'd love to work with the people who already help families have great trips — travel agents and creators — to bring Dart into the moment when you can't be beside them: the actual park day."
+        title="Help the families you work with have a calmer Disney trip."
+        lead="We’re a small business and a friend of the Disney planning community. We’d love to work with the people who already help families have great trips: travel planners and creators. Dart helps those families plan for free before the trip, and with a pass, stays with them in the parks when you can’t."
       />
 
-      {/* Travel agents */}
       <section className="section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: 56 }}>
-            {/* Left: copy */}
             <div>
-              <div className="eyebrow" style={{ color: 'var(--teal)' }}>Travel agents</div>
-              <h2 className="h-section" style={{ marginTop: 14, marginBottom: 18 }}>
-                You plan the dream trip. Dart&apos;s there for the rest.
-              </h2>
-              <p className="lead" style={{ marginBottom: 22 }}>
-                You help your clients plan their dream trip. Dart takes over where you can&apos;t be
-                right beside them — when they&apos;re in the park, navigating the system of
-                Lightning Lanes, standby times, mobile order, and just getting around.
+              <div className="eyebrow" style={{ color: 'var(--teal)' }}>Travel planners</div>
+              <h2 className="h-section" style={{ marginTop: 14, marginBottom: 18 }}>You plan the trip. Dart helps on the days you can’t be there.</h2>
+              <p className="lead" style={{ marginBottom: 16 }}>
+                Your clients can ask Dart questions and keep their reservations in one schedule while they plan, for free.
+                During the trip, with a pass, Dart helps with Lightning Lanes, standby times, dining alerts, and getting
+                around.
               </p>
-              <a
-                className="btn btn-primary"
-                href="mailto:partnerships@heydart.com?subject=Travel%20agent%20partnership"
-              >
-                Email partnerships@heydart.com →
-              </a>
+              <a className="btn btn-primary" href={mail('Travel planner partnership')}>Email {PARTNER_EMAIL} →</a>
             </div>
-
-            {/* Right: "What we're exploring" card */}
             <div className="card" style={{ padding: 28 }}>
-              <h3 className="serif-i" style={{ fontSize: 22, color: 'var(--twilight)', marginBottom: 12 }}>
-                What we&apos;re exploring
-              </h3>
+              <h3 className="serif-i" style={{ fontSize: 22, color: 'var(--twilight)', marginBottom: 12 }}>What we’re exploring</h3>
               <ul className="check-list">
                 <li>A simple way to gift Dart to a client trip</li>
-                <li>A dedicated agent contact for issues</li>
-                <li>Early access for evaluation</li>
-                <li>Founding Agent input on the agent experience</li>
+                <li>A dedicated contact for issues</li>
+                <li>Complimentary Annual Passes for evaluation, through individual arrangements</li>
+                <li>Input on the planner experience</li>
               </ul>
               <p style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 18, fontStyle: 'italic' }}>
-                We&apos;ll be candid about what&apos;s ready and what isn&apos;t. No rate cards or
-                partner codes yet — we want to design those with the agents who use them.
+                We’ll be clear about what’s ready and what isn’t. We want to design partner terms with the planners who use them.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Creators & community */}
       <section className="section section-cream">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: 56 }}>
-            {/* Left: "What we're exploring" card */}
-            <div className="card" style={{ padding: 28 }}>
-              <h3 className="serif-i" style={{ fontSize: 22, color: 'var(--twilight)', marginBottom: 12 }}>
-                What we&apos;re exploring
-              </h3>
-              <ul className="check-list">
-                <li>Featuring your content in moments where it actually helps</li>
-                <li>Reaching audiences who&apos;d genuinely benefit from Dart</li>
-                <li>Growing together as Dart finds its footing</li>
-                <li>Honest creator partnerships, no canned scripts</li>
-                <li>Licensing agreements to help each other while improving guest experience</li>
-              </ul>
-              <p style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 18, fontStyle: 'italic' }}>
-                We&apos;re not running an affiliate program yet. We&apos;d rather start small with
-                people whose audiences would genuinely benefit.
-              </p>
-            </div>
-
-            {/* Right: copy */}
             <div>
-              <div className="eyebrow" style={{ color: 'var(--magenta)' }}>Creators &amp; community</div>
-              <h2 className="h-section" style={{ marginTop: 14, marginBottom: 18 }}>
-                For voices the community trusts.
-              </h2>
+              <div className="eyebrow" style={{ color: 'var(--magenta)' }}>Creators and community</div>
+              <h2 className="h-section" style={{ marginTop: 14, marginBottom: 18 }}>For voices the community trusts.</h2>
               <p className="lead" style={{ marginBottom: 14 }}>
-                We&apos;d love to work with creators, bloggers, and community voices who help
-                families have better Disney days. Three ways we&apos;d like to do that, all at once:
-                feature your content where it&apos;ll actually help, get Dart in front of the
-                audiences who&apos;d benefit most, and figure out what &ldquo;growing together&rdquo;
-                looks like as we go.
+                We’d love to work with creators, bloggers, and community voices who help families have better Disney days.
+                We’d like to feature your content where it helps a family in the moment, introduce Dart to audiences who’d
+                benefit, and work out the details together as we go.
               </p>
               <p style={{ color: 'var(--ink-2)', fontSize: 15.5, lineHeight: 1.6, marginBottom: 22 }}>
-                We only use publicly available material, and we license content fairly. If something
-                you&apos;ve written or filmed could help one of our users in a moment, we want it
-                surfaced with credit and compensation — not scraped.
+                We only use publicly available material, and we license content fairly. If something you’ve written or
+                filmed could help a family in a moment, we want it surfaced with credit and compensation.
               </p>
-              <a
-                className="btn btn-primary"
-                href="mailto:partnerships@heydart.com?subject=Creator%20partnership"
-              >
-                Email partnerships@heydart.com →
-              </a>
+              <a className="btn btn-primary" href={mail('Creator partnership')}>Email {PARTNER_EMAIL} →</a>
+            </div>
+            <div className="card" style={{ padding: 28 }}>
+              <h3 className="serif-i" style={{ fontSize: 22, color: 'var(--twilight)', marginBottom: 12 }}>What we’re exploring</h3>
+              <ul className="check-list">
+                <li>Featuring your content in moments where it helps</li>
+                <li>Reaching audiences who’d benefit from Dart</li>
+                <li>Complimentary Annual Passes, through individual arrangements</li>
+                <li>Creator partnerships without canned scripts</li>
+                <li>Licensing agreements that help both of us and the families we serve</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Founding Agent program */}
-      <section className="section section-deep">
-        <div className="container-narrow" style={{ textAlign: 'center' }}>
-          <div className="eyebrow">Founding Agent program · limited</div>
-          <h2 className="h-section" style={{ marginTop: 14, marginBottom: 20 }}>
-            Help shape Dart before launch.
-          </h2>
-          <p className="lead" style={{ margin: '0 auto 28px', maxWidth: 640 }}>
-            We&apos;re looking for a small group of founding travel agents and Disney planning
-            partners to help us design the agent and partner experience from the inside — what works
-            for your clients, what should stay out of the way, and what we should never build.
-          </p>
-          <a
-            className="btn btn-primary btn-large"
-            href="mailto:partnerships@heydart.com?subject=Founding%20Agent%20interest"
-          >
-            Join the Founding Agent list →
-          </a>
-          <p style={{ marginTop: 22, fontSize: 13, color: 'var(--cream-2)' }}>
-            Questions? Email{' '}
-            <a style={{ color: 'var(--gold)' }} href="mailto:hello@heydart.com">
-              hello@heydart.com
-            </a>
-          </p>
+      <section className="section">
+        <div className="container-narrow">
+          <div className="notice" style={{ padding: 22 }}>
+            <strong>Partner passes and the public beta are separate.</strong> Complimentary Annual Passes are arranged
+            individually with some partners and aren’t available to every applicant. The public beta’s free Trip Pass is
+            open to everyone, including your clients and audience. <Link href="/pricing#beta" className="prose-link">How the beta works →</Link>
+          </div>
         </div>
       </section>
 
-      {/* Honest-framing footer card */}
-      <section className="section">
-        <div className="container-narrow">
-          {/* Teal-tinted card — rgba(44,138,130,…) matches var(--teal) at low opacity */}
-          <div
-            style={{
-              padding: 26,
-              borderRadius: 14,
-              background: 'rgba(44,138,130,0.08)',
-              border: '1px solid rgba(44,138,130,0.24)',
-            }}
-          >
-            <h3
-              className="serif-i"
-              style={{ fontSize: 20, marginBottom: 12, color: 'var(--twilight)' }}
-            >
-              A note on how we work.
-            </h3>
-            <p style={{ fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.65 }}>
-              We&apos;ll be direct about what we can offer right now and what&apos;s still being figured out.
-              No canned pitch — just a conversation about whether working together makes sense.
-            </p>
-          </div>
+      <section className="section section-deep">
+        <div className="container-narrow" style={{ textAlign: 'center' }}>
+          <div className="eyebrow">A note on how we work</div>
+          <h2 className="h-section" style={{ marginTop: 14, marginBottom: 20 }}>Start with a conversation.</h2>
+          <p className="lead" style={{ margin: '0 auto 28px', maxWidth: 640 }}>
+            We’ll tell you what we can offer right now and what we’re still working out, and we’ll talk through whether
+            working together makes sense.
+          </p>
+          <a className="btn btn-primary btn-large" href={mail()}>{PARTNER_EMAIL} →</a>
         </div>
       </section>
     </div>
