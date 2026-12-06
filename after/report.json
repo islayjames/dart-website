@@ -1,0 +1,232 @@
+[
+  {
+    "path": "/",
+    "width": 1440,
+    "kb": 4754,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/how-it-works",
+    "width": 1440,
+    "kb": 4853,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/dining-mobile-order-help",
+    "width": 1440,
+    "kb": 4587,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/lightning-lane-help",
+    "width": 1440,
+    "kb": 4537,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/pricing",
+    "width": 1440,
+    "kb": 4562,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/start",
+    "width": 1440,
+    "kb": 4519,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/start?intent=dining",
+    "width": 1440,
+    "kb": 4504,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/start?intent=beta",
+    "width": 1440,
+    "kb": 4512,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/learn",
+    "width": 1440,
+    "kb": 4498,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/about",
+    "width": 1440,
+    "kb": 4534,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/partnerships",
+    "width": 1440,
+    "kb": 4449,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/trip-pass",
+    "width": 1440,
+    "kb": 4449,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/first-time-disney-world",
+    "width": 1440,
+    "kb": 4451,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/disney-world-with-kids",
+    "width": 1440,
+    "kb": 4450,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/",
+    "width": 390,
+    "kb": 4659,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/how-it-works",
+    "width": 390,
+    "kb": 4640,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/dining-mobile-order-help",
+    "width": 390,
+    "kb": 4520,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/lightning-lane-help",
+    "width": 390,
+    "kb": 4492,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/pricing",
+    "width": 390,
+    "kb": 4545,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/start",
+    "width": 390,
+    "kb": 4519,
+    "overflowPx": 0,
+    "overflowEls": [
+      "BUTTON"
+    ],
+    "errors": []
+  },
+  {
+    "path": "/start?intent=dining",
+    "width": 390,
+    "kb": 4504,
+    "overflowPx": 0,
+    "overflowEls": [
+      "BUTTON"
+    ],
+    "errors": []
+  },
+  {
+    "path": "/start?intent=beta",
+    "width": 390,
+    "kb": 4512,
+    "overflowPx": 0,
+    "overflowEls": [
+      "active"
+    ],
+    "errors": []
+  },
+  {
+    "path": "/learn",
+    "width": 390,
+    "kb": 4498,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/about",
+    "width": 390,
+    "kb": 4520,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/partnerships",
+    "width": 390,
+    "kb": 4449,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/trip-pass",
+    "width": 390,
+    "kb": 4449,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/first-time-disney-world",
+    "width": 390,
+    "kb": 4451,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  },
+  {
+    "path": "/disney-world-with-kids",
+    "width": 390,
+    "kb": 4450,
+    "overflowPx": 0,
+    "overflowEls": [],
+    "errors": []
+  }
+]
