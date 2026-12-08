@@ -21,7 +21,7 @@ function read(path) {
   return readFileSync(join(root, path), 'utf8');
 }
 
-test('public source reflects free September dining alerts and the October Dart launch', () => {
+test('public source carries no retired launch-date claims', () => {
   const staleLaunchPatterns = [
     /Launching August 2026/i,
     /launches August 2026/i,
@@ -34,6 +34,10 @@ test('public source reflects free September dining alerts and the October Dart l
     /controlled September access/i,
     /Dining Alerts add-on/i,
     /Dining launches Fall/i,
+    /alerts (?:arrive|launch) in September/i,
+    /launches in October/i,
+    /October 25/i,
+    /launch discount/i,
   ];
   const stale = sourceFiles()
     .filter((path) => staleLaunchPatterns.some((pattern) => pattern.test(readFileSync(path, 'utf8'))))
@@ -41,14 +45,12 @@ test('public source reflects free September dining alerts and the October Dart l
   assert.deepEqual(stale, []);
 
   const home = read('app/page.tsx');
-  assert.match(home, /Free dining alerts arrive in September/);
-  assert.match(home, /Full Dart launches in October/);
-  assert.match(home, /Get free dining alerts/);
-  assert.match(home, /you complete the reservation/i);
-  assert.match(home, /live support/i);
+  assert.match(home, /Now in public beta/);
+  assert.match(home, /StartLink intent="dining"/);
+  assert.match(home, /<HomeStory \/>/);
 });
 
-test('free dining alert offer continues into pricing and signup', () => {
+test('free alerts and the email list continue into pricing and signup', () => {
   const pricingPage = read('app/pricing/page.tsx');
   const pricingClient = read('app/pricing/PricingPageClient.tsx');
   const signup = read('components/SignupForm.tsx');
@@ -57,10 +59,10 @@ test('free dining alert offer continues into pricing and signup', () => {
   assert.match(pricingPage, /interest\?: string/);
   assert.match(pricingPage, /SIGNUP_INTERESTS\.has\(interest\)/);
   assert.match(pricingClient, /initialInterest/);
+  assert.match(pricingClient, /id="signup"/);
   assert.match(signup, /initialInterest/);
   assert.match(signup, /Free dining alerts/);
-  assert.match(faq, /Pre-trip dining alerts are free/);
-  assert.match(faq, /purchase a Dart pass/i);
+  assert.match(faq, /Dining and experience alerts are free before your trip/);
 });
 
 test('unavailable passes are not marked as preorder offers', () => {
@@ -73,7 +75,7 @@ test('unavailable passes are not marked as preorder offers', () => {
 
 test('Lightning Lane copy preserves purchase and post-purchase management boundaries', () => {
   const faq = read('lib/faq-data.ts');
-  assert.match(faq, /You purchase the entitlement/);
+  assert.match(faq, /You buy Multi Pass in My Disney Experience/);
   assert.match(faq, /Dart can book, replace, and reschedule/);
   assert.doesNotMatch(faq, /you confirm the selection yourself/i);
 });
@@ -138,22 +140,18 @@ test('server validation requires a name and explicit mailing-list consent', () =
 });
 
 test('signup source normalization preserves owned sources and bounds unknown input', () => {
+  // Sources that existing links (site pages before v5, and guide CTAs in Sanity) send to /pricing#signup.
+  const ownedSources = [
+    'pricing-direct', 'dining-mobile-order-help', 'disney-world-with-kids', 'first-time-disney-world',
+    'how-it-works-final', 'lightning-lane-help', 'home-hero', 'home-pricing', 'home-final', 'trip-pass',
+    'trip-pass-cta', 'toddler-nap-guide', 'character-dining-guide', 'hardest-reservations-guide',
+    'guide-lightning-lane-worth-it', 'fantasmic-dining-package-guide', 'park-day-order-guide',
+    'disney-world-planning-apps-guide',
+  ];
   const staticSources = sourceFiles().flatMap((path) => (
     [...readFileSync(path, 'utf8').matchAll(/\/pricing\?source=([a-z0-9-]+)/g)].map((match) => match[1])
   ));
-  const ownedSources = [
-    ...new Set([
-      ...staticSources,
-      'toddler-nap-guide',
-      'character-dining-guide',
-      'hardest-reservations-guide',
-      'guide-lightning-lane-worth-it',
-      'fantasmic-dining-package-guide',
-      'park-day-order-guide',
-      'disney-world-planning-apps-guide',
-    ]),
-  ];
-  assert.ok(ownedSources.length >= 13);
+  for (const source of staticSources) assert.ok(ownedSources.includes(source), `unowned signup source ${source}`);
 
   for (const source of ownedSources) {
     const result = validateSignupPayload({
@@ -196,7 +194,7 @@ test('sitemap does not publish a shared or synthetic last-modified date', () => 
   assert.doesNotMatch(sitemap, /lastModified|LAST_UPDATED/);
 });
 
-test('HowTo structured data is limited to the visible six-step how-it-works guide', () => {
+test('HowTo structured data is limited to the visible getting-started steps on how-it-works', () => {
   for (const route of [
     'app/first-time-disney-world/page.tsx',
     'app/lightning-lane-help/page.tsx',
@@ -207,10 +205,12 @@ test('HowTo structured data is limited to the visible six-step how-it-works guid
 
   const howItWorks = read('app/how-it-works/page.tsx');
   assert.match(howItWorks, /['"]@type['"]:\s*['"]HowTo['"]/);
-  assert.equal((howItWorks.match(/['"]@type['"]:\s*['"]HowToStep['"]/g) || []).length, 6);
+  // One HowToStep per visible SETUP step, rendered by <PhoneSteps steps={SETUP} />.
+  assert.match(howItWorks, /step: SETUP\.map\(/);
+  assert.match(howItWorks, /<PhoneSteps steps=\{SETUP\} \/>/);
   assert.deepEqual(
     [...howItWorks.matchAll(/n:\s*'(\d{2})'/g)].map((match) => match[1]),
-    ['01', '02', '03', '04', '05', '06'],
+    ['01', '02', '03', '04'],
   );
 });
 

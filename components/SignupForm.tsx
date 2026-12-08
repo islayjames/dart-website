@@ -60,7 +60,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
           You&apos;re on the list.
         </div>
         <p style={{ color: 'var(--cream-2)', maxWidth: 460 }}>
-          We&apos;ll use your trip dates to prioritize access and let you know when free dining alerts and full Dart support are available.
+          We&apos;ll email you when there&apos;s Dart news worth knowing. You can start planning with Dart for free any time.
         </p>
       </div>
     );
@@ -98,9 +98,9 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
         <select id="interest" name="interest" defaultValue={preselectedTier || initialInterest}>
           <option value="">Not sure yet</option>
           <option value="dining-alerts">Free dining alerts</option>
-          <option value="beta">Beta program</option>
+          <option value="beta">The public beta</option>
           <option value="1day-8">Day Pass — one park day</option>
-          <option value="trip-8">Trip Pass — up to 7 park days in 15</option>
+          <option value="trip-8">Trip Pass — up to 7 park days in 15 days</option>
           <option value="annual-8">Annual Pass — frequent visitor</option>
           <option value="agent">Travel agent / partner</option>
           <option value="creator">Creator / media</option>
@@ -114,9 +114,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
           <option value="">Select party size</option>
           <option value="1-4">1–4 people</option>
           <option value="5-8">5–8 people</option>
-          <option value="9-12">9–12 people</option>
-          <option value="13-20">13–20 people</option>
-          <option value="20+">More than 20 people</option>
+          <option value="9+">More than 8 people</option>
         </select>
       </div>
 
@@ -169,7 +167,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
       <div style={{ marginTop: 18 }}>
         <label className="form-checkbox">
           <input type="checkbox" name="email_consent" required />
-          <span>Send me dining-alert availability, Dart launch updates, and my launch discount code.</span>
+          <span>Email me with Dart news.</span>
         </label>
       </div>
 
@@ -185,7 +183,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
         style={{ marginTop: 22, width: '100%' }}
         disabled={loading}
       >
-        {loading ? 'Submitting…' : 'Get free dining alerts & join the Dart list →'}
+        {loading ? 'Submitting…' : 'Email me Dart news →'}
       </button>
     </form>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Source_Serif_4, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import './v5.css';
+import { SITE_DESCRIPTION } from '@/lib/site-facts';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 
@@ -23,46 +25,39 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500'],
 });
 
+const SITE_TITLE = 'HeyDart: free Walt Disney World trip planning with Dart';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://heydart.com'),
   title: {
     template: '%s | HeyDart',
-    default: 'HeyDart — Disney World Lightning Lane booking assistant',
+    default: SITE_TITLE,
   },
-  description:
-    'Free pre-trip dining alerts arrive in September. Purchase a Dart pass for live Disney World trip support when the full assistant launches in October 2026.',
+  description: SITE_DESCRIPTION,
   keywords: [
     'Disney World',
+    'Disney World trip planning',
+    'Disney dining alerts',
     'Lightning Lane',
     'Lightning Lane Multi Pass',
     'My Disney Experience',
-    'Disney planning',
-    'Disney trip planning',
     'Walt Disney World',
     'HeyDart',
     'Dart',
-    'Disney assistant',
   ],
   openGraph: {
     type: 'website',
     siteName: 'HeyDart',
-    title: 'HeyDart — Disney World Lightning Lane booking assistant',
-    description:
-      'Start with free pre-trip dining alerts in September. Full live trip support from Dart launches in October 2026.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: 'https://heydart.com',
-    images: [
-      {
-        url: '/images/dart-logo-mark.png',
-        alt: 'HeyDart logo mark',
-      },
-    ],
+    images: [{ url: '/images/v5/dart-logo-512.png', alt: 'HeyDart logo mark' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HeyDart — Disney World Lightning Lane booking assistant',
-    description:
-      'Free pre-trip dining alerts arrive in September. Full live trip support from Dart launches in October 2026.',
-    images: ['/images/dart-logo-mark.png'],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/images/v5/dart-logo-512.png'],
   },
   alternates: {
     canonical: 'https://heydart.com',
@@ -74,9 +69,9 @@ const organizationSchema = {
   '@type': 'Organization',
   name: 'HeyDart',
   url: 'https://heydart.com',
-  logo: 'https://heydart.com/images/dart-logo-mark.png',
+  logo: 'https://heydart.com/images/v5/dart-logo-512.png',
   description:
-    'HeyDart is a real-time planning and in-park assistant for Walt Disney World guests. Connects to live Lightning Lane, dining, and wait time data to help families decide what to do next.',
+    'HeyDart makes Dart, a planning and in-park assistant for Walt Disney World families: free trip planning and dining and experience alerts, with Lightning Lane management and live help during the trip.',
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'hello@heydart.com',
@@ -92,7 +87,7 @@ const websiteSchema = {
   name: 'HeyDart',
   url: 'https://heydart.com',
   description:
-    'HeyDart is a real-time Disney World assistant. Connects to live Lightning Lane availability, dining alerts, standby waits, and mobile order timing to help families plan and navigate their park day.',
+    SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
