@@ -3,7 +3,7 @@ import NextImage from 'next/image';
 import Link from 'next/link';
 import ProductHero from '@/components/ProductHero';
 import { Access, FinalFox, LimitCards, Phone, PhoneSteps, StartLink } from '@/components/v5';
-import { BETA_TRIP_PASS, LOWEST_PRICE, PASS_SALE_STATUS } from '@/lib/site-facts';
+import { BETA_TRIP_PASS, CTA, LOWEST_PRICE, PASS_SALE_STATUS } from '@/lib/site-facts';
 
 const title = 'Lightning Lane Multi Pass management with Dart';
 const description =
@@ -145,6 +145,7 @@ export default function LightningLaneHelpPage() {
             <StartLink intent="beta" source="lightning-lane-final" className="btn btn-primary btn-large" />
             <StartLink intent="plan" source="lightning-lane-final" className="btn btn-secondary btn-large" label="Or plan for free" arrow={false} />
           </div>
+          <p style={{ marginTop: 20 }}><Link href="/pricing#passes" className="prose-link">{CTA.passes} →</Link></p>
         </div>
       </section>
     </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import { StartLink } from '@/components/v5';
-import { BETA_TRIP_PASS, PARTY_LABEL, PASS_SALE_STATUS, passById } from '@/lib/site-facts';
+import { BETA_TRIP_PASS, PARTY_LABEL, PASS_SALE_STATUS, PASS_TERMS, buyHref, buyLabel, passById } from '@/lib/site-facts';
 
 const trip = passById('trip');
 const title = 'Trip Pass: Dart for your whole Disney World vacation';
@@ -56,8 +56,9 @@ export default function TripPassPage() {
                 <span className="pcard-price-unit">/ {trip.unit} · {PARTY_LABEL}</span>
               </div>
               <ul className="pcard-list">{trip.list.map((l) => <li key={l}>{l}</li>)}</ul>
-              <StartLink intent="beta" source="trip-pass" className="btn btn-primary pcard-cta" label="Get it free during the beta" />
-              <p className="sale-note">{PASS_SALE_STATUS}</p>
+              <a href={buyHref('trip', 'trip-pass')} className="btn btn-primary pcard-cta">{buyLabel(trip)} →</a>
+              <StartLink intent="beta" source="trip-pass" className="prose-link pcard-alt" label="Or get it free during the beta" />
+              <p className="sale-note">{PASS_SALE_STATUS} {PASS_TERMS}</p>
             </div>
           </div>
         </div>

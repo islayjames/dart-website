@@ -3,9 +3,11 @@
  * "coming soon" item shown on more than one page comes from here. Pages import these values
  * instead of typing them.
  *
- * Sources checked 2026-12-05: the Dart app's pass catalog (Day $15, Trip $45 for up to 7 park
- * days in a 15-day window, Annual $120 for 365 days, party of 1 to 8), the beta sign-up flow
- * (agreement, single-use code by email, redeem, choose a start date) and the owner's build brief.
+ * Sources checked 2026-12-08: the Dart app's pass catalog and Stripe checkout (Day $15, Trip $45
+ * for up to 7 park days in a 15-day window, Annual $120 for 365 days, party of 1 to 8), the
+ * owner's pricing decision of 2026-12-08 (passes on sale from day one, Buy goes to the app's
+ * checkout), the approved Terms of Service and Beta Test Agreement, and the beta sign-up flow
+ * (agreement, single-use code by email, redeem, choose a start date).
  */
 
 /** Largest party a pass covers today. Dining party size also caps here. */
@@ -64,10 +66,16 @@ export const PASSES: readonly Pass[] = [
 export const passById = (id: PassId): Pass => PASSES.find((p) => p.id === id)!;
 export const LOWEST_PRICE = Math.min(...PASSES.map((p) => p.price));
 
-/** Passes are built but not on sale yet (owner's pricing call pending): no Buy buttons anywhere. */
-export const PASS_SALE_STATUS = 'Passes go on sale at launch.';
+/**
+ * Passes are on sale from day one (owner decision 2026-12-08). Buying happens in the Dart app:
+ * its /pricing page runs Stripe checkout. The beta Trip Pass by code stays as a second option.
+ */
+export const PASS_SALE_STATUS = 'Passes are on sale now in the Dart app, with secure checkout by Stripe.';
+/** From the Terms of Service, sections 3 and 4. */
+export const PASS_TERMS = 'Each pass is a one-time purchase, not a subscription, and passes are non-refundable. You choose its start date when you buy it.';
 export const PRICE_PROMISE = 'One price for the whole party, with no per-person fees.';
 export const BETA_TRIP_PASS = 'During the beta, the Trip Pass is free with a code.';
+export const buyLabel = (pass: Pass) => `Buy the ${pass.name}`;
 
 /** How alerts reach people. Text messages are not offered. */
 export const ALERT_DELIVERY = 'by email, or by push from the Dart app on your phone';
@@ -106,6 +114,12 @@ const withUtm = (path: string, campaign: string, source?: string) =>
 export const alertHref = (source?: string) => withUtm('/search', 'free-alert', source);
 export const registerHref = (source?: string) => withUtm('/register', 'plan', source);
 export const betaHref = (source?: string) => withUtm('/beta', 'beta', source);
+/**
+ * Buy goes to the app's pricing page, which signs the visitor in and starts Stripe checkout
+ * (POST /api/stripe/checkout). The app reads no pass type from the URL (checked 2026-12-08 on
+ * lightning-lane origin/main), so the pass is not preselected; utm_content carries it instead.
+ */
+export const buyHref = (pass: PassId, source = 'site') => withUtm('/pricing', 'buy', `${source}-${pass}`);
 
 /** Literal, intent-specific CTA labels from the voice guidelines. */
 export const CTA = {
@@ -113,6 +127,7 @@ export const CTA = {
   dining: 'Create a free alert',
   beta: 'Get a free beta Trip Pass',
   pricing: 'See trip pricing',
+  passes: 'See the passes',
 } as const;
 
 export const CONTACT_EMAIL = 'hello@heydart.com';

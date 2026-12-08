@@ -4,7 +4,7 @@ import { PARTY_LABEL, passById } from '@/lib/site-facts';
 
 const day = passById('day'), trip = passById('trip'), annual = passById('annual');
 const title = 'Dart pricing: free planning, then one price for the whole party';
-const description = `Planning and dining and experience alerts are free. Day Pass $${day.price}, Trip Pass $${trip.price}, and Annual Pass $${annual.price}, each for a ${PARTY_LABEL}. Passes go on sale at launch; during the beta, the Trip Pass is free with a code.`;
+const description = `Planning and dining and experience alerts are free. Day Pass $${day.price}, Trip Pass $${trip.price}, and Annual Pass $${annual.price}, each for a ${PARTY_LABEL}. Buy a pass in the Dart app; during the beta, the Trip Pass is also free with a code.`;
 
 export const metadata: Metadata = {
   title,
@@ -34,7 +34,6 @@ const SIGNUP_INTERESTS = new Set([
   'creator',
 ]);
 
-// Passes are not on sale yet, so the page publishes no Offer structured data.
 export default async function PricingPage({
   searchParams,
 }: {

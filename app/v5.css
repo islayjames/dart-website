@@ -179,7 +179,6 @@
 .coming-soon h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 20px; color: var(--twilight); margin-bottom: 10px; }
 .coming-soon ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
 .sale-note { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
-.pcard-sale { display: block; margin-top: auto; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); color: var(--ink-2); font-size: 14px; font-weight: 600; text-align: center; }
 .start-links { display: flex; flex-direction: column; gap: 12px; }
 .related-row { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .related-row a { color: var(--brick); font-weight: 600; font-size: 15px; }
@@ -188,3 +187,28 @@
 .p5-jump a strong{font-family:var(--serif);font-style:italic;font-weight:600;font-size:19px;line-height:1.2}
 .p5-jump a span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 html{scroll-padding-top:84px}
+
+/* Legal documents (/privacy, /terms, /beta-agreement): the approved Markdown in the site's own type. */
+.legal-doc { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink-2); }
+.legal-doc > h2 { margin: 48px 0 16px; padding-top: 20px; border-top: 1px solid var(--rule-strong); color: var(--twilight); font-size: clamp(24px, 3vw, 30px); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.legal-doc > p, .legal-doc > ul { margin-bottom: 18px; }
+.legal-doc > ul { list-style: disc; padding-left: 1.4em; }
+.legal-doc li { margin-bottom: 8px; }
+.legal-doc strong { color: var(--ink); font-weight: 700; }
+.legal-doc a { color: var(--brick); text-decoration: underline; }
+.legal-table-scroll { margin: 8px 0 26px; overflow-x: auto; border: 1px solid var(--rule-strong); border-radius: var(--r-lg); background: var(--paper); font-family: var(--sans); }
+.legal-table-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.legal-table-scroll table { width: 100%; border-collapse: collapse; }
+.legal-table-scroll th, .legal-table-scroll td { padding: 12px 14px; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-size: 14px; line-height: 1.5; }
+.legal-table-scroll thead th { border-top: 0; background: var(--twilight); color: var(--cream); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.legal-table-scroll tbody th { color: var(--twilight); font-weight: 650; min-width: 120px; }
+.legal-foot { margin-top: 32px; font-size: 14px; color: var(--ink-3); }
+.legal-foot a { color: var(--gold-deep); }
+@media (max-width: 720px) {
+  .legal-doc { font-size: 17px; }
+  .legal-doc > h2 { margin-top: 36px; }
+}
+.pcard-alt { display: block; margin-top: 12px; text-align: center; font-size: 14.5px; }
+/* Keeps the three Buy buttons level when only the Trip Pass card has the beta link under it. */
+.pcard-alt-spacer { visibility: hidden; }
+@media (max-width: 980px) { .pcard-alt-spacer { display: none; } }

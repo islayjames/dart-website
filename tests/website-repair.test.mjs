@@ -39,10 +39,7 @@ test('public source carries no retired launch-date claims', () => {
     /October 25/i,
     /launch discount/i,
   ];
-  // Privacy and Terms keep today's text until the owner supplies new legal copy (build brief, item 5).
-  const legal = new Set(['app/privacy/page.tsx', 'app/terms/page.tsx']);
   const stale = sourceFiles()
-    .filter((path) => !legal.has(relative(root, path)))
     .filter((path) => staleLaunchPatterns.some((pattern) => pattern.test(readFileSync(path, 'utf8'))))
     .map((path) => relative(root, path));
   assert.deepEqual(stale, []);

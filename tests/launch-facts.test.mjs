@@ -4,9 +4,10 @@ import { join, relative } from 'node:path';
 import test from 'node:test';
 
 import {
-  PASSES, PARTY_MAX, PARTY_LABEL, ALERT_DELIVERY, ALERT_WAYS, BETA_STEPS, COMING_SOON, PASS_SALE_STATUS, BETA_TRIP_PASS,
-  alertHref, betaHref, registerHref,
+  PASSES, PARTY_MAX, PARTY_LABEL, ALERT_DELIVERY, ALERT_WAYS, BETA_STEPS, COMING_SOON, PASS_SALE_STATUS, PASS_TERMS, BETA_TRIP_PASS,
+  alertHref, betaHref, buyHref, buyLabel, passById, registerHref,
 } from '../lib/site-facts.ts';
+import { LEGAL_DOCS, legalPlainText, markdownPlainText, parseLegalMarkdown } from '../lib/legal-markdown.ts';
 import { FAQ_GROUPS, FAQ_ENTRIES } from '../lib/faq-data.ts';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -46,14 +47,63 @@ test('prices and party sizes are never typed on a page: they come from lib/site-
   assert.deepEqual(offenders, []);
 });
 
-test('passes are not sold yet: no Buy buttons, the sale status is stated once in lib', () => {
-  assert.equal(PASS_SALE_STATUS, 'Passes go on sale at launch.');
+test('passes are on sale: each card has a Buy button to the app checkout, and the beta Trip Pass stays a second option', () => {
+  assert.equal(PASS_SALE_STATUS, 'Passes are on sale now in the Dart app, with secure checkout by Stripe.');
+  assert.match(PASS_TERMS, /one-time purchase, not a subscription, and passes are non-refundable/);
   assert.match(BETA_TRIP_PASS, /Trip Pass is free with a code/);
-  for (const path of V5_PAGES) assert.doesNotMatch(read(path), /\bBuy (?:Day|Trip|Annual)|Buy now|Add to cart|checkout/i, path);
+  // The app's /pricing page runs Stripe checkout; it reads no pass from the URL, so the pass rides in utm_content.
+  for (const p of PASSES) {
+    const url = new URL(buyHref(p.id, 'pricing-card'));
+    assert.equal(`${url.origin}${url.pathname}`, 'https://app.heydart.com/pricing');
+    assert.equal(url.searchParams.get('utm_source'), 'heydart.com');
+    assert.equal(url.searchParams.get('utm_medium'), 'site');
+    assert.equal(url.searchParams.get('utm_campaign'), 'buy');
+    assert.equal(url.searchParams.get('utm_content'), `pricing-card-${p.id}`);
+  }
+  assert.equal(buyLabel(passById('annual')), 'Buy the Annual Pass');
+  for (const path of V5_PAGES) assert.doesNotMatch(read(path), /on sale at launch|go(?:es)? on sale|Not yet\./i, path);
+  assert.doesNotMatch(read('components/SignupForm.tsx'), /go on sale/i);
   const pricing = read('app/pricing/PricingPageClient.tsx');
-  assert.match(pricing, /On sale at launch/);
-  assert.match(pricing, /PASS_SALE_STATUS/);
-  assert.doesNotMatch(read('app/pricing/page.tsx'), /'@type':\s*'(?:Aggregate)?Offer'/);
+  assert.match(pricing, /href=\{buyHref\(p\.id, 'pricing-card'\)\}[^>]*>\{buyLabel\(p\)\}/);
+  assert.match(pricing, /StartLink intent="beta" source="pricing-card-trip"[^>]*label="Or get it free during the beta"/);
+  assert.doesNotMatch(pricing, /pcard-sale/);
+  const tripPass = read('app/trip-pass/page.tsx');
+  assert.match(tripPass, /buyHref\('trip', 'trip-pass'\)/);
+  assert.match(tripPass, /StartLink intent="beta" source="trip-pass"/);
+});
+
+test('legal pages show the owner-approved texts verbatim, and the footer and sitemap list all three', () => {
+  for (const [id, { file, path }] of Object.entries(LEGAL_DOCS)) {
+    const md = read(`content/legal/${file}`);
+    const doc = parseLegalMarkdown(md);
+    // Every word of the Markdown is rendered, in order, and nothing is added.
+    assert.equal(legalPlainText(doc), markdownPlainText(md), file);
+    assert.match(md, /\*\*Effective date:\*\* December 8, 2026/, file);
+    assert.match(read(`app${path}/page.tsx`), new RegExp(`<LegalDocument id="${id}" />`), path);
+    assert.ok(read('components/Footer.tsx').includes(`<Link href="${path}">`), path);
+    assert.ok(read('app/sitemap.ts').includes('${base}' + path + '`'), path);
+  }
+  const privacy = parseLegalMarkdown(read('content/legal/privacy-policy.md'));
+  assert.equal(privacy.title, 'Privacy Policy');
+  const table = privacy.blocks.find((b) => b.type === 'table');
+  assert.deepEqual(table.head, ['Provider', 'Purpose']);
+  assert.equal(table.rows.length, 12);
+  const terms = parseLegalMarkdown(read('content/legal/terms-of-service.md'));
+  assert.deepEqual(terms.blocks.find((b) => b.type === 'table').rows.map((r) => r.slice(0, 2)),
+    [['Day Pass', '$15'], ['Trip Pass', '$45'], ['Annual Pass', '$120 per year']]);
+});
+
+test('the site agrees with the legal texts: no analytics claim, Terms prices match the catalog, the legal entity is named', () => {
+  const offenders = pageSources()
+    .filter((path) => /analytics|interest list|pre-launch discount|Scaffolded for design|counsel fills/i.test(readFileSync(path, 'utf8')))
+    .map((path) => relative(root, path));
+  assert.deepEqual(offenders, []);
+  const terms = read('content/legal/terms-of-service.md');
+  for (const p of PASSES) assert.match(terms, new RegExp(`\\| ${p.name} +\\| \\$${p.price}\\b`), p.name);
+  assert.match(terms, new RegExp(`party of 1 to ${PARTY_MAX} people`));
+  const footer = read('components/Footer.tsx');
+  assert.match(footer, /© 2026 Keepstone LLC d\/b\/a Dart Travel and Entertainment Services/);
+  assert.doesNotMatch(footer, /HeyDart, Inc/);
 });
 
 test('alerts go by email or push from the Dart app, never by text message', () => {
@@ -122,7 +172,7 @@ test('every image the site ships from public/images/v5 is at most 300 KB', () =>
 test('every route that existed before v5 still has a page, and the sitemap lists /start', () => {
   for (const route of ['page.tsx', 'about', 'dining-mobile-order-help', 'disclaimer', 'disney-world-with-kids', 'first-time-disney-world',
     'guides', 'guides/[slug]', 'how-it-works', 'learn', 'lightning-lane-help', 'partnerships', 'pricing', 'privacy', 'terms',
-    'trip-pass', 'studio/[[...tool]]', 'start']) {
+    'trip-pass', 'studio/[[...tool]]', 'start', 'beta-agreement']) {
     const path = route.endsWith('.tsx') ? `app/${route}` : `app/${route}/page.tsx`;
     assert.ok(statSync(join(root, path)).isFile(), path);
   }

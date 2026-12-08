@@ -60,7 +60,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
           You&apos;re on the list.
         </div>
         <p style={{ color: 'var(--cream-2)', maxWidth: 460 }}>
-          We&apos;ll email you when passes go on sale. You can start planning with Dart for free any time.
+          We&apos;ll email you when there&apos;s Dart news worth knowing. You can start planning with Dart for free any time.
         </p>
       </div>
     );
@@ -167,7 +167,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
       <div style={{ marginTop: 18 }}>
         <label className="form-checkbox">
           <input type="checkbox" name="email_consent" required />
-          <span>Email me when passes go on sale, and with other Dart news.</span>
+          <span>Email me with Dart news.</span>
         </label>
       </div>
 
@@ -183,7 +183,7 @@ export default function SignupForm({ source = 'unknown', preselectedTier = '', i
         style={{ marginTop: 22, width: '100%' }}
         disabled={loading}
       >
-        {loading ? 'Submitting…' : 'Email me when passes go on sale →'}
+        {loading ? 'Submitting…' : 'Email me Dart news →'}
       </button>
     </form>
   );

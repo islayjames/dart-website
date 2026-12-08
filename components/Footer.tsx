@@ -54,6 +54,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/privacy">Privacy</Link></li>
               <li><Link href="/terms">Terms</Link></li>
+              <li><Link href="/beta-agreement">Beta Test Agreement</Link></li>
               <li><Link href="/disclaimer">Disclaimer</Link></li>
             </ul>
           </div>
@@ -64,7 +65,7 @@ export default function Footer() {
           any of its affiliates or subsidiaries. All Disney park names, attraction names, and related marks
           are the property of their respective owners.
         </p>
-        <p className="copyright">© 2026 HeyDart, Inc.</p>
+        <p className="copyright">© 2026 Keepstone LLC d/b/a Dart Travel and Entertainment Services</p>
       </div>
     </footer>
   );

@@ -3,7 +3,8 @@ import { IconBadge, IconDart, IconHunt, IconMagic } from '@/components/Icons';
 import SignupForm from '@/components/SignupForm';
 import { Access, FreeBand, Phone, StartLink } from '@/components/v5';
 import {
-  ALERT_DELIVERY, BETA_STEPS, BETA_TRIP_PASS, PARTY_LABEL, PARTY_MAX, PASSES, PASS_SALE_STATUS, PRICE_PROMISE, alertHref, passById,
+  ALERT_DELIVERY, BETA_STEPS, BETA_TRIP_PASS, PARTY_LABEL, PARTY_MAX, PASSES, PASS_SALE_STATUS, PASS_TERMS, PRICE_PROMISE, alertHref, buyHref,
+  buyLabel, passById,
 } from '@/lib/site-facts';
 
 const ICONS = { day: [IconDart, 'gold'], trip: [IconHunt, 'brick'], annual: [IconMagic, 'magenta'] } as const;
@@ -39,7 +40,7 @@ const cell = (v: Cell) => v === 'yes' ? <span className="yes">✓ Included</span
 const trip = passById('trip');
 
 const QUICK_FAQS: [string, string][] = [
-  ['Can I buy a pass now?', `Not yet. ${PASS_SALE_STATUS} The prices above are what they’ll cost. ${BETA_TRIP_PASS}`],
+  ['Can I buy a pass now?', `Yes. ${PASS_SALE_STATUS} ${PASS_TERMS} ${BETA_TRIP_PASS}`],
   ['Is the beta Trip Pass really free?', 'Yes. Accept the Beta Test Agreement and we’ll email you a single-use code for a Trip Pass. Redeem it in Dart, then choose when it starts. Joining our email list on its own doesn’t add a pass.'],
   ['What does the Trip Pass cover?', `${trip.covers}, rest days included, for a ${PARTY_LABEL}.`],
   ['How big a party does a pass cover?', `Every pass covers a party of up to ${PARTY_MAX}, for one price. Need more? Email us.`],
@@ -79,9 +80,13 @@ export default function PricingPageClient({ source = 'pricing-direct', initialIn
                 it better.
               </p>
               <p style={{ color: 'var(--ink-2)', fontSize: 15, lineHeight: 1.6, marginBottom: 22 }}>
-                The free Trip Pass is a temporary beta offer. Day and Annual Passes go on sale at launch at the prices below.
+                The free Trip Pass is a temporary beta offer. Every pass, the Trip Pass included, is also on sale now at
+                the prices below.
               </p>
               <StartLink intent="beta" source="pricing-beta" />
+              <p style={{ fontSize: 14, marginTop: 14 }}>
+                <Link href="/beta-agreement" className="prose-link">Read the Beta Test Agreement →</Link>
+              </p>
             </div>
             <div className="p5-beta-right">
               <ol className="beta-steps">
@@ -112,16 +117,17 @@ export default function PricingPageClient({ source = 'pricing-direct', initialIn
                   <p className="pcard-body">{p.body}</p>
                   <div className="pcard-price"><span className="pcard-price-amount">${p.price}</span><span className="pcard-price-unit">/ {p.unit} · {PARTY_LABEL}</span></div>
                   <ul className="pcard-list">{p.list.map((l) => <li key={l}>{l}</li>)}</ul>
+                  <a href={buyHref(p.id, 'pricing-card')} className="btn btn-primary pcard-cta">{buyLabel(p)} →</a>
                   {p.id === 'trip'
-                    ? <StartLink intent="beta" source="pricing-card-trip" className="btn btn-primary pcard-cta" label="Get it free during the beta" />
-                    : <span className="pcard-sale">On sale at launch</span>}
+                    ? <StartLink intent="beta" source="pricing-card-trip" className="prose-link pcard-alt" label="Or get it free during the beta" />
+                    : <span className="pcard-alt pcard-alt-spacer" aria-hidden="true">&nbsp;</span>}
                 </div>
               );
             })}
           </div>
           <p className="muted" style={{ marginTop: 22, fontSize: 14, textAlign: 'center' }}>
-            {PRICE_PROMISE} Every pass includes everything Dart does In-Trip, with no separate dining add-on.{' '}
-            <a href="#signup" className="prose-link">Get an email when passes go on sale →</a>
+            {PRICE_PROMISE} Every pass includes everything Dart does In-Trip, with no separate dining add-on. {PASS_TERMS}{' '}
+            <Link href="/terms" className="prose-link">Terms of Service →</Link>
           </p>
         </div>
       </section>
@@ -180,9 +186,9 @@ export default function PricingPageClient({ source = 'pricing-direct', initialIn
       <section className="section section-deep" id="signup">
         <div className="container-narrow">
           <div className="eyebrow">Email updates</div>
-          <h2 className="h-section" style={{ marginTop: 14, marginBottom: 14 }}>Hear when passes go on sale.</h2>
+          <h2 className="h-section" style={{ marginTop: 14, marginBottom: 14 }}>Get Dart news by email.</h2>
           <p className="lead" style={{ marginBottom: 32 }}>
-            Tell us when you’re going. We’ll email you when passes go on sale and when there’s Dart news worth knowing.
+            Tell us when you’re going. We’ll email you when there’s Dart news worth knowing.
             To start planning now, <Link href="/start?intent=plan&source=pricing-signup" style={{ color: 'var(--gold)' }}>plan with Dart for free</Link>.
           </p>
           <div className="card">
